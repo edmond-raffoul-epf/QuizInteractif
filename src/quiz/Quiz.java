@@ -71,6 +71,9 @@ public class Quiz {
         System.out.println("          RESULTAT FINAL");
         System.out.println("================================");
         System.out.println("Votre score : " + score + "/" + questions.size());
+        double pourcentage = (double) score / questions.size() * 100;
+
+        System.out.println("Pourcentage de reussite : " + pourcentage + "%");
         System.out.println("================================\n");
     }
 }
