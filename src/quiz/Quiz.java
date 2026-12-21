@@ -31,8 +31,24 @@ public class Quiz {
         for (Question question : questions) {
             question.afficher();
 
-            System.out.print("Votre réponse : ");
-            int choix = scanner.nextInt();
+            int choix;
+
+            do {
+                System.out.print("Votre réponse (numéro) : ");
+
+                while (!scanner.hasNextInt()) {
+                    System.out.println("Veuillez entrer un nombre.");
+                    scanner.next();
+                    System.out.print("Votre réponse : ");
+                }
+
+                choix = scanner.nextInt();
+
+                if (choix < 1 || choix > 3) {
+                    System.out.println("Choix invalide. Réessayez.");
+                }
+
+            } while (choix < 1 || choix > 3);
 
             if (question.verifierReponse(choix)) {
                 System.out.println("Bonne réponse !");
@@ -40,6 +56,8 @@ public class Quiz {
             } else {
                 System.out.println("Mauvaise réponse !");
             }
+
+            System.out.println();
         }
 
         System.out.println("Votre score : " + score + "/" + questions.size());
