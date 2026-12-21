@@ -21,3 +21,15 @@ Technologies utilisées:
 - NetBeans
 - Git
 - GitHub
+
+Organisation du projet:
+
+- Main.java : lancement du programme.
+
+- Question.java : gestion des questions et des réponses.
+
+- Quiz.java : gestion du déroulement du quiz et du calcul du score.
+
+Utilisation:
+
+Ouvrir le projet dans NetBeans et exécuter la classe Main.java.
