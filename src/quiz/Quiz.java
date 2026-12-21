@@ -25,8 +25,8 @@ public class Quiz {
         questions.add(question);
     }
 
-    public void lancer() {
-        Scanner scanner = new Scanner(System.in);
+    public void lancer(Scanner scanner) {
+        score = 0;
 
         for (Question question : questions) {
             question.afficher();
@@ -34,27 +34,27 @@ public class Quiz {
             int choix;
 
             do {
-                System.out.print("Votre réponse (numéro) : ");
+                System.out.print("Votre reponse : ");
 
                 while (!scanner.hasNextInt()) {
                     System.out.println("Veuillez entrer un nombre.");
                     scanner.next();
-                    System.out.print("Votre réponse : ");
+                    System.out.print("Votre reponse : ");
                 }
 
                 choix = scanner.nextInt();
 
                 if (choix < 1 || choix > 3) {
-                    System.out.println("Choix invalide. Réessayez.");
+                    System.out.println("Choix invalide. Reessayez.");
                 }
 
             } while (choix < 1 || choix > 3);
 
             if (question.verifierReponse(choix)) {
-                System.out.println("Bonne réponse !");
+                System.out.println("Bonne reponse !");
                 score++;
             } else {
-                System.out.println("Mauvaise réponse !");
+                System.out.println("Mauvaise reponse !");
             }
 
             System.out.println();

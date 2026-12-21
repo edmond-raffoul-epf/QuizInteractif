@@ -8,9 +8,13 @@ package quiz;
  *
  * @author edmon
  */
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
 
         Quiz quiz = new Quiz();
 
@@ -27,11 +31,23 @@ public class Main {
         ));
 
         quiz.ajouterQuestion(new Question(
-                "Quelle planète est surnommée la planète rouge ?",
-                new String[]{"Mars", "Vénus", "Jupiter"},
+                "Quelle planete est surnommee la planete rouge ?",
+                new String[]{"Mars", "Venus", "Jupiter"},
                 1
         ));
 
-        quiz.lancer();
+        String rejouer;
+
+        do {
+            quiz.lancer(scanner);
+
+            System.out.print("Voulez-vous recommencer ? (oui/non) : ");
+            rejouer = scanner.next();
+
+        } while (rejouer.equalsIgnoreCase("oui"));
+
+        System.out.println("Merci d'avoir joué !");
+
+        scanner.close();
     }
 }
