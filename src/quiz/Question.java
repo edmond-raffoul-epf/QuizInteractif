@@ -8,7 +8,6 @@ package quiz;
  *
  * @author edmon
  */
-
 public class Question {
 
     private String enonce;
@@ -31,5 +30,9 @@ public class Question {
 
     public boolean verifierReponse(int choix) {
         return choix == bonneReponse;
+    }
+
+    public int getNombreReponses() {
+        return reponses.length;
     }
 }

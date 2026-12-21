@@ -43,27 +43,27 @@ public class Quiz {
             int choix;
 
             do {
-                System.out.print("\nVotre réponse : ");
+                System.out.print("\nVotre reponse : ");
 
                 while (!scanner.hasNextInt()) {
                     System.out.println("Veuillez entrer un nombre.");
                     scanner.next();
-                    System.out.print("Votre réponse : ");
+                    System.out.print("Votre reponse : ");
                 }
 
                 choix = scanner.nextInt();
 
-                if (choix < 1 || choix > 3) {
+                if (choix < 1 || choix > question.getNombreReponses()) {
                     System.out.println("Choix invalide. Réessayez.");
                 }
 
             } while (choix < 1 || choix > 3);
 
             if (question.verifierReponse(choix)) {
-                System.out.println("Bonne réponse !");
+                System.out.println("Bonne reponse !");
                 score++;
             } else {
-                System.out.println("Mauvaise réponse !");
+                System.out.println("Mauvaise reponse !");
             }
         }
 
