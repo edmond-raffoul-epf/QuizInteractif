@@ -28,38 +28,49 @@ public class Quiz {
     public void lancer(Scanner scanner) {
         score = 0;
 
-        for (Question question : questions) {
+        System.out.println("\n================================");
+        System.out.println("       BIENVENUE AU QUIZ");
+        System.out.println("================================");
+
+        for (int i = 0; i < questions.size(); i++) {
+
+            System.out.println("\nQuestion " + (i + 1) + "/" + questions.size());
+            System.out.println("--------------------------------");
+
+            Question question = questions.get(i);
             question.afficher();
 
             int choix;
 
             do {
-                System.out.print("Votre reponse : ");
+                System.out.print("\nVotre réponse : ");
 
                 while (!scanner.hasNextInt()) {
                     System.out.println("Veuillez entrer un nombre.");
                     scanner.next();
-                    System.out.print("Votre reponse : ");
+                    System.out.print("Votre réponse : ");
                 }
 
                 choix = scanner.nextInt();
 
                 if (choix < 1 || choix > 3) {
-                    System.out.println("Choix invalide. Reessayez.");
+                    System.out.println("Choix invalide. Réessayez.");
                 }
 
             } while (choix < 1 || choix > 3);
 
             if (question.verifierReponse(choix)) {
-                System.out.println("Bonne reponse !");
+                System.out.println("Bonne réponse !");
                 score++;
             } else {
-                System.out.println("Mauvaise reponse !");
+                System.out.println("Mauvaise réponse !");
             }
-
-            System.out.println();
         }
 
+        System.out.println("\n================================");
+        System.out.println("          RESULTAT FINAL");
+        System.out.println("================================");
         System.out.println("Votre score : " + score + "/" + questions.size());
+        System.out.println("================================\n");
     }
 }
